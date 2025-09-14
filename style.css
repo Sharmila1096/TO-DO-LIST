@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem;
+  color: #333;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+body.dark {
+  background: linear-gradient(135deg, #232526, #414345);
+  color: #eee;
+}
+
+
+.app {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: background 0.3s ease;
+}
+
+body.dark .app {
+  background: #2c2c2c;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+}
+
+header button {
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+
+.task-input {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.task-input button {
+  background: #4a90e2;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.task-input button:hover {
+  background: #357ab8;
+}
+
+
+#task-list {
+  list-style: none;
+}
+
+.task {
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+  background: #f9f9f9;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  transition: transform 0.2s ease;
+}
+
+body.dark .task {
+  background: #3a3a3a;
+  color: #ddd;
+}
+
+.task:hover {
+  transform: scale(1.02);
+}
+
+.task span {
+  cursor: pointer;
+  display: block;
+}
+
+.task small {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.task.completed span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+
+@media (max-width: 600px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .task-input {
+    flex-direction: column;
+  }
+
+  .task-input input,
+  .task-input button {
+    width: 100%;
+  }
+}
